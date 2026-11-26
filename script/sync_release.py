@@ -129,14 +129,21 @@ def main():
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
-    # Update index.htm: bump the visible "ESPGeiger vX.Y.Z" string AND replace
-    # bare {version} placeholders (used for download links + the cache-buster
-    # query on the manifest URL).
+    # Idempotent rewrite of index.htm: match by structure, not the literal
+    # `{version}` placeholder, so re-runs work without `git checkout` first.
     idx = REPO / "index.htm"
     if idx.exists():
         text = idx.read_text()
+        new = text
         new = re.sub(r"(ESPGeiger v)[0-9.]+(?:-[a-z0-9.]+)?",
-                     rf"\g<1>{args.version}", text)
+                     rf"\g<1>{args.version}", new)
+        new = re.sub(r'(<span class="verstr"[^>]*>)[^<]+(</span>)',
+                     rf'\g<1>{args.version}\g<2>', new)
+        # Only manifest URLs - brand.css / install-button.js use hand-bumped ?v=.
+        new = re.sub(r'(manifest\.json\?v=)[^"\'&\s]+',
+                     rf'\g<1>{args.version}', new)
+        new = re.sub(r'(-firmware\.)[A-Za-z0-9._-]+(\.bin)',
+                     rf'\g<1>{args.version}\g<2>', new)
         new = new.replace("{version}", args.version)
         if new != text:
             idx.write_text(new)

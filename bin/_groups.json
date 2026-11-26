@@ -5,8 +5,9 @@
       "path": "pulse",
       "name": "ESPGeiger Pulse",
       "envs": {
-        "ESP32":    "esp32_pulse_no_pcnt",
-        "ESP32-S3": "esp32s3_pulse_no_pcnt",
+        "ESP32":    "esp32_pulse",
+        "ESP32-S3": "esp32s3_pulse",
+        "ESP32-S2": "esp32s2_pulse",
         "ESP32-C3": "esp32c3_pulse",
         "ESP8266":  "esp8266_pulse"
       }
@@ -15,26 +16,11 @@
       "path": "pulse/oled",
       "name": "ESPGeiger Pulse",
       "envs": {
-        "ESP32":    "esp32_pulse_no_pcnt",
-        "ESP32-S3": "esp32s3_pulse_no_pcnt",
+        "ESP32":    "esp32_pulse",
+        "ESP32-S3": "esp32s3_pulse",
+        "ESP32-S2": "esp32s2_pulse",
         "ESP32-C3": "esp32c3_pulse",
         "ESP8266":  "esp8266oled_pulse"
-      }
-    },
-    {
-      "path": "pulse_pcnt",
-      "name": "ESPGeiger Pulse",
-      "envs": {
-        "ESP32":    "esp32_pulse",
-        "ESP32-S3": "esp32s3_pulse"
-      }
-    },
-    {
-      "path": "pulse_pcnt/oled",
-      "name": "ESPGeiger Pulse",
-      "envs": {
-        "ESP32":    "esp32_pulse",
-        "ESP32-S3": "esp32s3_pulse"
       }
     },
     {
@@ -43,6 +29,7 @@
       "envs": {
         "ESP32":    "esp32_serial",
         "ESP32-S3": "esp32s3_serial",
+        "ESP32-S2": "esp32s2_serial",
         "ESP32-C3": "esp32c3_serial",
         "ESP8266":  "esp8266_serial"
       }
@@ -53,6 +40,7 @@
       "envs": {
         "ESP32":    "esp32_serial",
         "ESP32-S3": "esp32s3_serial",
+        "ESP32-S2": "esp32s2_serial",
         "ESP32-C3": "esp32c3_serial",
         "ESP8266":  "esp8266oled_serial"
       }
@@ -62,6 +50,7 @@
       "name": "ESPGeiger Test",
       "envs": {
         "ESP32":   "esp32_test",
+        "ESP32-S2": "esp32s2_test",
         "ESP8266": "esp8266_test"
       }
     },
@@ -70,6 +59,7 @@
       "name": "ESPGeiger Test",
       "envs": {
         "ESP32":   "esp32_test",
+        "ESP32-S2": "esp32s2_test",
         "ESP8266": "esp8266oled_test"
       }
     },
