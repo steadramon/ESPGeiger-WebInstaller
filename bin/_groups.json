@@ -97,6 +97,13 @@
       "envs": {
         "ESP8266": "espgeigerhw"
       }
+    },
+    {
+      "path": "espgeigerhw32",
+      "name": "ESPGeiger-HW32",
+      "envs": {
+        "ESP32-C3": "espgeigerhw32"
+      }
     }
   ]
 }
