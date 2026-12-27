@@ -1,0 +1,29 @@
+{
+  "name": "ESPGeiger-HW32",
+  "version": "0.15.1",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 10,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [
+        {
+          "path": "espgeigerhw32/bootloader.bin?v=0.15.1",
+          "offset": 0
+        },
+        {
+          "path": "espgeigerhw32/partitions.bin?v=0.15.1",
+          "offset": 32768
+        },
+        {
+          "path": "espgeigerhw32/boot_app0.bin?v=0.15.1",
+          "offset": 57344
+        },
+        {
+          "path": "espgeigerhw32/firmware.bin?v=0.15.1",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}
